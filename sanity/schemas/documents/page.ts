@@ -1,6 +1,7 @@
 import { defineField, defineType } from "sanity";
 import { Files } from "lucide-react";
 import { orderRankField } from "@sanity/orderable-document-list";
+import tableView from "../blocks/table/table-view";
 
 export default defineType({
   name: "page",
@@ -52,6 +53,7 @@ export default defineType({
         { type: "faqs" },
         { type: "form-newsletter" },
         { type: "all-posts" },
+        { type: "table-view" },
       ],
       options: {
         insertMenu: {

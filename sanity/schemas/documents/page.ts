@@ -53,7 +53,7 @@ export default defineType({
         { type: "faqs" },
         { type: "form-newsletter" },
         { type: "all-posts" },
-        { type: "table-view" },
+        { type: "dynamicTable" },
       ],
       options: {
         insertMenu: {
@@ -76,7 +76,7 @@ export default defineType({
             {
               name: "grid",
               title: "Grid",
-              of: ["grid-row"],
+              of: ["grid-row", "dynamicTable"],
             },
             {
               name: "split",

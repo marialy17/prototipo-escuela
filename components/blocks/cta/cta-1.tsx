@@ -4,10 +4,10 @@ import SectionContainer from "@/components/ui/section-container";
 import { stegaClean } from "next-sanity";
 import Link from "next/link";
 import PortableTextRenderer from "@/components/portable-text-renderer";
-import { PAGE_QUERYResult } from "@/sanity.types";
+import { PAGE_QUERY_RESULT } from "@/sanity.types";
 
 type Cta1Props = Extract<
-  NonNullable<NonNullable<PAGE_QUERYResult>["blocks"]>[number],
+  NonNullable<NonNullable<PAGE_QUERY_RESULT>["blocks"]>[number],
   { _type: "cta-1" }
 >;
 

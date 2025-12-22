@@ -4,9 +4,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import PortableTextRenderer from "@/components/portable-text-renderer";
 import { fetchSanitySettings, fetchSanityNavigation } from "@/sanity/lib/fetch";
-import { NAVIGATION_QUERYResult } from "@/sanity.types";
+import { NAVIGATION_QUERY_RESULT } from "@/sanity.types";
 
-type SanityLink = NonNullable<NAVIGATION_QUERYResult[0]["links"]>[number];
+type SanityLink = NonNullable<NAVIGATION_QUERY_RESULT[0]["links"]>[number];
 
 export default async function Footer() {
   const settings = await fetchSanitySettings();

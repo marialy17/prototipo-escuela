@@ -31,7 +31,19 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarGroup,
+  SidebarGroupLabel,
 } from "@/components/ui/sidebar"
+import type { NAVIGATION_QUERY_RESULT, SETTINGS_QUERY_RESULT } from "@/sanity.types"
+import Link from "next/link";
+import { buttonVariants } from "./ui/button"
+import { cn } from "@/lib/utils"
+import Logo from "./logo"
+import { useAuth } from "@clerk/nextjs"
+import AuthButtons from "./auth-button"
+import { useUserStore } from "@/app/stores/usuarioStore"
+
+type SanityLink = NonNullable<NAVIGATION_QUERY_RESULT[0]["links"]>[number];
 
 const data = {
   user: {
@@ -150,7 +162,17 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({
+  navigation,
+  settings,
+  ...props
+}: React.ComponentProps<typeof Sidebar> & {
+  navigation?: NAVIGATION_QUERY_RESULT;
+  settings: SETTINGS_QUERY_RESULT;
+}) {
+  const role  = useUserStore((state) => state.role);
+  const { isSignedIn} = useAuth()
+  
   return (
     <Sidebar collapsible="offcanvas" {...props}>
       <SidebarHeader>
@@ -160,21 +182,48 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               asChild
               className="data-[slot=sidebar-menu-button]:!p-1.5"
             >
-              <a href="#">
-                <IconInnerShadowTop className="!size-5" />
-                <span className="text-base font-semibold">Acme Inc.</span>
-              </a>
+              <Link href="/" aria-label="Home page">
+          <Logo settings={settings} />
+        </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
-        <NavDocuments items={data.documents} />
+        {navigation && (
+          <SidebarGroup className="group-data-[collapsible=icon]:hidden">
+            <SidebarGroupLabel>Navigation</SidebarGroupLabel>
+            <SidebarMenu>
+              {navigation[0]?.links?.map((navItem: SanityLink) => (
+                <SidebarMenuItem key={navItem._key}>
+                  <SidebarMenuButton asChild>
+                    <Link
+                      href={navItem.href || "#"}
+                      target={navItem.target ? "_blank" : undefined}
+                      rel={navItem.target ? "noopener noreferrer" : undefined}
+                      className={cn(
+                        buttonVariants({
+                          variant: navItem.buttonVariant || "default",
+                        }),
+                        navItem.buttonVariant === "ghost" &&
+                          "transition-colors justify-start hover:text-foreground/80 text-foreground/70 text-sm p-0 h-auto hover:bg-transparent"
+                      )}
+                    >
+                      {navItem.title}
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
+        )}
+        
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={data.user} />
+        <div className="flex h-full items-center justify-start pl-2 pb-2">
+          {isSignedIn ? <NavUser/>: <AuthButtons />}
+        </div>
       </SidebarFooter>
     </Sidebar>
   )

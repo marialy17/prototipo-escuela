@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
-import { SETTINGS_QUERYResult } from "@/sanity.types";
+import { SETTINGS_QUERY_RESULT } from "@/sanity.types";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
-export default function Logo({ settings }: { settings: SETTINGS_QUERYResult }) {
+export default function Logo({ settings }: { settings: SETTINGS_QUERY_RESULT }) {
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 

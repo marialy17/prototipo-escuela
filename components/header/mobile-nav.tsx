@@ -13,16 +13,16 @@ import { cn } from "@/lib/utils";
 import Logo from "@/components/logo";
 import { useState } from "react";
 import { AlignRight } from "lucide-react";
-import { SETTINGS_QUERYResult, NAVIGATION_QUERYResult } from "@/sanity.types";
+import { SETTINGS_QUERY_RESULT, NAVIGATION_QUERY_RESULT } from "@/sanity.types";
 
-type SanityLink = NonNullable<NAVIGATION_QUERYResult[0]["links"]>[number];
+type SanityLink = NonNullable<NAVIGATION_QUERY_RESULT[0]["links"]>[number];
 
 export default function MobileNav({
   navigation,
   settings,
 }: {
-  navigation: NAVIGATION_QUERYResult;
-  settings: SETTINGS_QUERYResult;
+  navigation: NAVIGATION_QUERY_RESULT;
+  settings: SETTINGS_QUERY_RESULT;
 }) {
   const [open, setOpen] = useState(false);
   return (

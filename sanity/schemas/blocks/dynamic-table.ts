@@ -22,10 +22,22 @@ export default defineType({
           type: "object",
           fields: [
             defineField({
-              name: "name",
-              title: "Nombre de la Columna",
+              name: "label",
+              title: "Etiqueta (visible)",
               type: "string",
+              description: "Texto que verá el usuario (puede tener espacios, comas, etc.)",
               validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "value",
+              title: "Clave (valor interno)",
+              type: "string",
+              description: "Sin espacios ni acentos. Ej: nombre_completo",
+              validation: (Rule) =>
+                Rule.required().regex(/^[a-zA-Z0-9_]+$/, {
+                  name: "snake_case",
+                  invert: false,
+                }),
             }),
             defineField({
               name: "type",

@@ -49,7 +49,14 @@
             "of": {
               "type": "object",
               "attributes": {
-                "name": {
+                "label": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "string"
+                  },
+                  "optional": true
+                },
+                "value": {
                   "type": "objectAttribute",
                   "value": {
                     "type": "string"
@@ -87,6 +94,68 @@
                     "type": "string",
                     "value": "column"
                   }
+                }
+              },
+              "rest": {
+                "type": "object",
+                "attributes": {
+                  "_key": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "optional": true
+        },
+        "features": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "array",
+            "of": {
+              "type": "object",
+              "attributes": {
+                "feature": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "union",
+                    "of": [
+                      {
+                        "type": "string",
+                        "value": "view"
+                      },
+                      {
+                        "type": "string",
+                        "value": "create"
+                      },
+                      {
+                        "type": "string",
+                        "value": "edit"
+                      },
+                      {
+                        "type": "string",
+                        "value": "delete"
+                      },
+                      {
+                        "type": "string",
+                        "value": "filters"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                "roles": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "array",
+                    "of": {
+                      "type": "string"
+                    }
+                  },
+                  "optional": true
                 }
               },
               "rest": {

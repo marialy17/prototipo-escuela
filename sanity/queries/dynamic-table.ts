@@ -6,7 +6,7 @@ export const dynamicTableQuery = groq`
     _type,
     _key,
     title,
-    columns[]{ name, type, _type, _key },
+    columns[]{ label, value, type, _type, _key },
     features
   }
 `;

@@ -21,12 +21,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useUserStore } from "@/app/stores/usuarioStore";
 
 interface Column {
-  name: string | null;
+  // name: string | null;
+  value: string;
+  label: string;
   type: "text" | "number" | "date" | "boolean" | null;
 }
 
 interface ValidColumn {
-  name: string;
+  value: string;
+  label: string;
   type: "text" | "number" | "date" | "boolean";
 }
 
@@ -61,7 +64,9 @@ export default function DynamicTable({ title, columns, features, _key }: Dynamic
   const tableId = _key; // Usar _key como ID único de la tabla
 
   // Filter valid columns
-  const validColumns: ValidColumn[] = (columns?.filter(col => col.name && col.type) as ValidColumn[]) || [];
+  const validColumns: ValidColumn[] = 
+  (columns?.filter(col => col.label && col.value && col.type) as ValidColumn[]) || [];
+
 
   // Fetch rows
   const fetchRows = async () => {
@@ -90,8 +95,8 @@ export default function DynamicTable({ title, columns, features, _key }: Dynamic
 
   // Create columns for TanStack Table
   const tableColumns: ColumnDef<TableRow>[] = validColumns.map((col) => ({
-    accessorKey: `data.${col.name}`,
-    header: col.name as string,
+    accessorKey: `data.${col.value}`,
+    header: col.label,
     cell: ({ getValue }) => {
       const value = getValue();
       if (col.type === "date" && value) {
@@ -167,7 +172,7 @@ export default function DynamicTable({ title, columns, features, _key }: Dynamic
 
   const handleCreate = async () => {
     console.log(formData)
-    console.log(formData.Nombre)
+    // console.log(formData.Nombre)
     console.log(tableId)
     try {
       const response = await fetch("/api/table-rows", {
@@ -231,28 +236,28 @@ export default function DynamicTable({ title, columns, features, _key }: Dynamic
   const renderFormFields = () => (
     <div className="grid gap-4">
       {validColumns.map((col) => (
-        <div key={col.name}>
-          <Label htmlFor={col.name}>{col.name}</Label>
+        <div key={col.value}>
+          <Label htmlFor={col.value}>{col.label}</Label>
           {col.type === "text" && (
             <Input
-              id={col.name}
-              value={formData[col.name] || ""}
-              onChange={(e) => setFormData({ ...formData, [col.name]: e.target.value })}
+              id={col.value}
+              value={formData[col.value] || ""}
+              onChange={(e) => setFormData({ ...formData, [col.value]: e.target.value })}
             />
           )}
           {col.type === "number" && (
             <Input
-              id={col.name}
+              id={col.value}
               type="number"
-              value={formData[col.name] || ""}
-              onChange={(e) => setFormData({ ...formData, [col.name]: Number(e.target.value) })}
+              value={formData[col.value] || ""}
+              onChange={(e) => setFormData({ ...formData, [col.value]: Number(e.target.value) })}
             />
           )}
           {col.type === "date" && (
             <Input
-              id={col.name}
+              id={col.value}
               type="date"
-              value={formData[col.name] || ""}
+              value={formData[col.value] || ""}
               onChange={(e) => {
                 const value = e.target.value; // YYYY-MM-DD
 
@@ -263,7 +268,7 @@ export default function DynamicTable({ title, columns, features, _key }: Dynamic
 
                 setFormData({
                   ...formData,
-                  [col.name]: isoDate,
+                  [col.value]: isoDate,
                 });
               }}
             />
@@ -271,13 +276,13 @@ export default function DynamicTable({ title, columns, features, _key }: Dynamic
           {col.type === "boolean" && (
             <div className="flex items-center space-x-2">
               <input
-                id={col.name}
+                id={col.value}
                 type="checkbox"
-                checked={formData[col.name] || false}
-                onChange={(e) => setFormData({ ...formData, [col.name]: e.target.checked })}
+                checked={formData[col.value] || false}
+                onChange={(e) => setFormData({ ...formData, [col.value]: e.target.checked })}
               />
-              <Label htmlFor={col.name} className="text-sm font-normal">
-                {formData[col.name] ? "Activo" : "Inactivo"}
+              <Label htmlFor={col.value} className="text-sm font-normal">
+                {formData[col.value] ? "Activo" : "Inactivo"}
               </Label>
             </div>
           )}
@@ -289,7 +294,7 @@ export default function DynamicTable({ title, columns, features, _key }: Dynamic
   const renderViewFields = () => (
     <div className="grid gap-4">
       {validColumns.map((col) => {
-        let value = currentRow?.data[col.name] || "N/A";
+        let value = currentRow?.data[col.value] || "N/A";
         if (col.type === "date" && value !== "N/A") {
           value = new Date(value).toLocaleDateString();
         }
@@ -297,8 +302,8 @@ export default function DynamicTable({ title, columns, features, _key }: Dynamic
           value = value ? "Sí" : "No";
         }
         return (
-          <div key={col.name}>
-            <Label>{col.name}</Label>
+          <div key={col.value}>
+            <Label>{col.label}</Label>
             <p className="text-sm text-muted-foreground">{value}</p>
           </div>
         );
